@@ -25,3 +25,14 @@ Office diagnostics changed from no local license to Licensed and Provisioned. Th
 The correction leaves the older account available to other apps. It does not erase historical hints or change either organization. Keep automatic updates enabled. If the problem returns, capture the displayed user, subscription owner, local license state and update timestamps before signing out. Check whether the older association returned. Investigate current directory aliases only if evidence points there. A later update cycle has not yet been tested.
 
 Private account details, identifiers, backup locations and workbook names are intentionally excluded from this public guide.
+
+## Follow-up when classic Outlook disconnects
+
+A later Outlook restart exposed a separate mismatch. Office still showed the licensed user. Outlook displayed the correct inbox address, but the saved mailbox sign-in and identity ID belonged to the older organization. The inbox reported Disconnected. An earlier successful sync had masked the mismatch.
+
+- Check the active profile and match the mailbox to its Exchange service before drawing conclusions from a display name. Compare both saved sign-in fields to the independently verified home identity. Several older records carried the same email and Outlook still used them. We left that shared account history intact.
+- In this incident the operator saved the open draft, backed up the two original values, exited Outlook normally and waited for it to close. Only the affected mailbox's sign-in name and identity reference were corrected. This was a machine-specific recovery. Do not copy identifiers between profiles or edit a live profile.
+- Reopen the same profile and restore open items. Verify the saved values again, check Connected to Microsoft Exchange and All folders are up to date, then search Current Mailbox for a known subject and match the sender and received time. All checks passed. Office remained licensed. No search index rebuild was needed.
+- Turning off Show Focused Inbox restored All and Unread and survived the restart. The classic Mail ribbon customization was read-only, so the first attempt to remove Share to Teams did not stick. After making a backup, temporarily allow writes and remove only Teams under Home (Mail). Compare the saved settings against the backup. Outlook also dropped two unrelated hidden groups, so those preferences were restored. The final customization differed only by the hidden Teams group. Read-only protection was restored and the live ribbon was checked.
+
+The evidence does not establish why the inbox preference changed. The ribbon write restriction explains why the first removal failed. Neither observation establishes that the Office update reset both preferences.
