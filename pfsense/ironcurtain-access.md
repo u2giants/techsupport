@@ -3,7 +3,7 @@
 - Web GUI: https://10.0.5.1 (LAN only)
 - SSH: `admin@10.0.5.1` (LAN) or `admin@100.98.31.99` (Tailscale node `pfsense-ironcurtain`), key `916-alien`
 - SSH is **not** reachable from WAN. Tailscale firewall rule allows only TCP 22 to the firewall itself.
-- Full setup record: 1Password `vibe_coding` → "pfSense firewall ironcurtain - SSH and Tailscale access setup (10.0.5.1, LAN + Tailscale)"
+- Full setup record: private repository `u2giants/ai-devops-private-config`, `references/ironcurtain-firewall-access.md`
 
 ## Known issue: home can't reach the office over the VPN after an upgrade
 See [`ironcurtain-ipsec-vpn-troubleshooting.md`](ironcurtain-ipsec-vpn-troubleshooting.md).
