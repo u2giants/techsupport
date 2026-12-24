@@ -1,0 +1,12 @@
+[Unit]
+Description=hetz 26.04 upgrade phase 1 after the pre-upgrade restart (one-shot)
+After=docker.service network-online.target tailscaled.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/worksp/server_technical/upgrade-20261208/os-upgrade-run.sh resume
+TimeoutStartSec=infinity
+
+[Install]
+WantedBy=multi-user.target

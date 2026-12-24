@@ -1,0 +1,12 @@
+[Unit]
+Description=hetz 26.04 upgrade phase 2 (one-shot, disarms itself)
+After=docker.service network-online.target tailscaled.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/worksp/server_technical/upgrade-20261208/os-upgrade-postboot.sh
+TimeoutStartSec=3600
+
+[Install]
+WantedBy=multi-user.target
